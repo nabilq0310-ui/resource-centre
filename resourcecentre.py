@@ -13,6 +13,12 @@ l = [
     ["L003", "HP Pavilion Plus 14", "Yes", ""],
 ]
 
+def count_available(items):
+    count = 0
+    for item in items:
+        if item[2] == "Yes":
+            count = count + 1
+        return count
 
 def menu():
     x = -1
@@ -128,13 +134,16 @@ def go():
                         i[2] = "Yes"
                         i[3] = ""
                         print("Laptop", tag, "returned.")
-            else:
+        elif x == 5:
+            print("Cameras available:", count_available(c))
+            print("Laptops available:", count_available(l))
+        else:
                 print("Invalid item type.")
 
-        else:
-            print("Invalid choice.")
+    else:
+        print("Invalid choice.")
 
-        x = menu()
+    x = menu()
 
     print("Good bye.")
 
@@ -144,3 +153,5 @@ def tag_unused():
 
 
 go()
+
+
